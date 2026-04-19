@@ -2,27 +2,22 @@
 
 ## Goals
 
-- keep the repository use-case first
-- keep framework dependence low
-- standardize on OpenAI/ChatGPT provider access
-- separate reusable agent parts from concrete agent experiments
-- evaluate quality before optimizing cost or latency
+- keep the repository notebook-first
+- make each experiment runnable and understandable inside Jupyter
+- keep shared Python code thin and obvious
+- standardize OpenAI setup without turning the repo into a framework
+- support single-turn, multi-turn, single-agent, multi-agent, and eval examples
 
 ## Directory responsibilities
 
-- `agents/`: concrete single-agent and multi-agent implementations
-- `components/agents/`: reusable orchestration building blocks
-- `components/parts/`: tools, routing logic, masking helpers, synthetic-data helpers
-- `runtime/`: thin contracts only; no framework-specific graph objects
-- `providers/openai/`: OpenAI client and config loading
-- `evals/`: datasets, judge logic, and runnable evaluation scenarios
-- `tests/`: contract tests plus behavior tests sliced by turn count and agent topology
-- `use_cases/`: scenario entrypoints that stitch components together
+- `notebooks/`: 실제 실험의 중심. 예제 구현, 실행, 비교, 메모를 담는다.
+- `shared/`: 여러 노트북에서 반복되는 최소한의 설정/헬퍼만 둔다.
+- `data/`: 평가나 예제에 사용하는 데이터셋을 둔다.
+- `docs/`: 구조와 사용 의도를 설명한다.
 
-## Migration principles
+## Principles
 
-1. extract useful logic from notebooks into importable modules
-2. keep old framework-first examples out of the new public surface
-3. avoid rebuilding a large internal framework
-4. normalize provider configuration behind `providers/openai`
-5. prefer deterministic tests and contract checks over live API calls
+1. notebook가 먼저고 shared module은 나중이다.
+2. 여러 노트북에서 같은 코드가 반복될 때만 공통 코드로 추출한다.
+3. 예제별 흐름은 노트북 안에서 직접 보여야 한다.
+4. package architecture보다 실험성과 가독성을 우선한다.
