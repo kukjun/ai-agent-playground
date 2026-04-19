@@ -1,43 +1,41 @@
 # AI Agent Playground
 
-ChatGPT/OpenAI API를 기반으로 에이전트 패턴을 실험하고 평가하기 위한 저장소입니다.
+ChatGPT/OpenAI API 기반의 AI agent 패턴을 **주피터 노트북으로 직접 구현하고 테스트해보는 실험 저장소**입니다.
 
-이제 이 레포는 프레임워크별 예제 모음이 아니라, 다음을 중심으로 정리됩니다.
+이 레포의 중심은 패키지 구조가 아니라 **노트북 예제**입니다.
+즉, 각 패턴은 가능한 한 노트북 안에서 끝까지 읽고, 실행하고, 비교해볼 수 있어야 합니다.
 
-- single-agent / multi-agent 패턴 실험
-- single-turn / multi-turn 검증
-- agent 내부 부품 분리 실험
-- quality-first evaluation
+## 이 레포에서 다루는 것
 
-기존 LangGraph/LangChain/Google ADK 예제는 새 구조로 필요한 부분만 추출해 옮기고, 나머지는 이후 legacy 브랜치로 분리할 예정입니다.
+- single-agent 패턴 실험
+- multi-agent 패턴 실험
+- single-turn / multi-turn 비교
+- 간단한 evaluation 실험
+- OpenAI API 기반의 예제 테스트
 
 ## 프로젝트 구조
 
 ```text
 ai-agent-playground/
-├── agents/
-│   ├── single/          # 완성된 단일 에이전트 실험체
-│   └── multi/           # 완성된 멀티 에이전트 실험체
-├── components/
-│   ├── agents/          # 재사용 가능한 agent orchestration 조립부
-│   └── parts/           # tool, routing, masking, synthetic helpers
-├── runtime/             # 얇은 공통 계약(message, turn, session, stream)
-├── providers/
-│   └── openai/          # OpenAI provider adapter
-├── evals/
-│   ├── datasets/
-│   ├── judges/
-│   └── scenarios/
-├── tests/
-│   ├── single_turn/
-│   ├── multi_turn/
-│   ├── single_agent/
-│   ├── multi_agent/
-│   └── contracts/
-├── use_cases/           # 실제 실험 시나리오 진입점
+├── notebooks/
+│   ├── 01_patterns/
+│   ├── 02_turns/
+│   ├── 03_use_cases/
+│   └── 04_evals/
+├── shared/              # 노트북에서 공통으로 가져다 쓰는 최소 헬퍼
+├── data/                # 노트북 평가용 데이터셋
 ├── docs/
-└── legacy examples...   # 추후 legacy 브랜치로 분리 예정
+├── .env.example
+├── pyproject.toml
+└── README.md
 ```
+
+## 원칙
+
+- 노트북이 1급 산출물이다.
+- 공통 코드는 반복 제거를 위한 최소한만 둔다.
+- 예제별 orchestration은 가능하면 노트북 안에서 직접 보이게 둔다.
+- 재사용성이 아니라 **실험성, 가독성, 빠른 비교**를 우선한다.
 
 ## 설치
 
@@ -61,17 +59,17 @@ cp .env.example .env
 
 - `OPENAI_BASE_URL`
 - `OPENAI_EMBEDDING_MODEL`
-- `LANGCHAIN_*` observability variables
-- `TAVILY_API_KEY`
 
-## 현재 마이그레이션 상태
+## 추천 실행 순서
 
-초기 리팩터링 단계에서 다음이 추가되었습니다.
+1. `notebooks/01_patterns/01_single_agent_weather_time.ipynb`
+2. `notebooks/01_patterns/02_multi_agent_health_support.ipynb`
+3. `notebooks/02_turns/01_single_turn_privacy_masking.ipynb`
+4. `notebooks/02_turns/02_multi_turn_session_memory.ipynb`
+5. `notebooks/03_use_cases/01_synthetic_generation.ipynb`
+6. `notebooks/04_evals/01_privacy_masking_eval.ipynb`
 
-- framework-light runtime contracts
-- OpenAI provider config/client
-- reusable single-agent / multi-agent building blocks
-- masking / synthetic eval helpers
-- pytest 기반 검증 구조
+## 문서
 
-자세한 설계 원칙은 `docs/architecture.md`를 참고하세요.
+- `docs/architecture.md`: 짧은 구조 요약
+- `docs/ai_agent_architecture.md`: notebook-first 방향의 상세 설명
