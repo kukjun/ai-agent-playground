@@ -7,14 +7,11 @@ requires-python = ">=3.11,<3.14"
 dependencies = [
     "python-dotenv>=1.0.0",
     "openai>=1.76.0",
+    "jupyter>=1.1.1",
+    "ipykernel>=6.29.5",
 ]
 
 [dependency-groups]
 dev = [
     "ipywidgets>=8.0.0",
-    "pytest>=8.3.0",
 ]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-python_files = ["test_*.py"]
