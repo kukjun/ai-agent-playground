@@ -1,43 +1,77 @@
 # AI Agent Playground
 
-다양한 AI Agent 프레임워크를 테스트하기 위한 공간입니다.
+ChatGPT/OpenAI API를 기반으로 에이전트 패턴을 실험하고 평가하기 위한 저장소입니다.
+
+이제 이 레포는 프레임워크별 예제 모음이 아니라, 다음을 중심으로 정리됩니다.
+
+- single-agent / multi-agent 패턴 실험
+- single-turn / multi-turn 검증
+- agent 내부 부품 분리 실험
+- quality-first evaluation
+
+기존 LangGraph/LangChain/Google ADK 예제는 새 구조로 필요한 부분만 추출해 옮기고, 나머지는 이후 legacy 브랜치로 분리할 예정입니다.
 
 ## 프로젝트 구조
 
-```
+```text
 ai-agent-playground/
-├── README.md
-├── .env                 # 환경변수 (API keys)
-├── .env.example         # 환경변수 예시
-├── pyproject.toml       # 패키지 관리 (uv)
-├── langchain/
-│   └── examples/        # LangChain 예제 노트북
-├── langgraph/
-│   └── examples/        # LangGraph 예제 노트북
-└── crew-ai/
-    └── examples/        # CrewAI 예제 노트북
+├── agents/
+│   ├── single/          # 완성된 단일 에이전트 실험체
+│   └── multi/           # 완성된 멀티 에이전트 실험체
+├── components/
+│   ├── agents/          # 재사용 가능한 agent orchestration 조립부
+│   └── parts/           # tool, routing, masking, synthetic helpers
+├── runtime/             # 얇은 공통 계약(message, turn, session, stream)
+├── providers/
+│   └── openai/          # OpenAI provider adapter
+├── evals/
+│   ├── datasets/
+│   ├── judges/
+│   └── scenarios/
+├── tests/
+│   ├── single_turn/
+│   ├── multi_turn/
+│   ├── single_agent/
+│   ├── multi_agent/
+│   └── contracts/
+├── use_cases/           # 실제 실험 시나리오 진입점
+├── docs/
+└── legacy examples...   # 추후 legacy 브랜치로 분리 예정
 ```
 
 ## 설치
 
 ```bash
-# uv 설치 (없는 경우)
 curl -LsSf https://astral.sh/uv/install.sh | sh
-
-# 의존성 설치
 uv sync
 ```
 
 ## 환경변수 설정
 
-`.env.example`을 복사하여 `.env` 파일을 생성하고 필요한 값을 입력하세요.
-
 ```bash
 cp .env.example .env
 ```
 
-## 지원 프레임워크
+필수 값:
 
-- **LangChain**: LLM 애플리케이션 개발 프레임워크
-- **LangGraph**: 상태 기반 멀티 액터 애플리케이션 구축
-- **CrewAI**: 멀티 에이전트 협업 프레임워크
+- `OPENAI_API_KEY`
+- `OPENAI_MODEL`
+
+선택 값:
+
+- `OPENAI_BASE_URL`
+- `OPENAI_EMBEDDING_MODEL`
+- `LANGCHAIN_*` observability variables
+- `TAVILY_API_KEY`
+
+## 현재 마이그레이션 상태
+
+초기 리팩터링 단계에서 다음이 추가되었습니다.
+
+- framework-light runtime contracts
+- OpenAI provider config/client
+- reusable single-agent / multi-agent building blocks
+- masking / synthetic eval helpers
+- pytest 기반 검증 구조
+
+자세한 설계 원칙은 `docs/architecture.md`를 참고하세요.
