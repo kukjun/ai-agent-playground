@@ -28,6 +28,9 @@ Thumbs.db
 # uv
 .uv/
 
+# pytest
+.pytest_cache/
+
 # csv
 *.csv
 

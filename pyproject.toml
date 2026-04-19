@@ -3,33 +3,18 @@ name = "ai-agent-playground"
 version = "0.1.0"
 description = "다양한 AI Agent 프레임워크를 테스트하기 위한 공간"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.14"
 dependencies = [
     "python-dotenv>=1.0.0",
-    "jupyter>=1.0.0",
-    "ipykernel>=6.0.0",
-    # LangChain
-    "langchain>=1.0.0",
-    "langchain-openai>=1.0.0",
-    "langchain-community>=0.3.0",
-    # LangGraph
-    "langgraph>=1.0.0",
-    # CrewAI
-    "crewai>=0.80.0",
-    # Ollama
-    "ollama>=0.3.0",
-    "langchain-ollama>=0.2.0",
-    # Socket.IO (스트리밍 서버용)
-    "python-socketio>=5.0.0",
-    "aiohttp>=3.0.0",
-    "pandas>=2.3.3",
-    "langchain-tavily>=0.2.16",
-    "langchain-experimental>=0.4.1",
-    "google-adk>=1.22.1",
-    "litellm>=1.80.16",
+    "openai>=1.76.0",
 ]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "ipywidgets>=8.0.0",
+    "pytest>=8.3.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
